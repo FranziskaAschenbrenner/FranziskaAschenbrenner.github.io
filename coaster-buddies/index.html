@@ -14,9 +14,18 @@
 <body class="landing">
 <div class="sky" aria-hidden="true"><i class="glow"></i><i class="stars"></i><i class="snow far"></i><i class="snow near"></i></div>
 <header>
-  <a class="app" href="./"><img src="../coaster-buddies/icon.png" alt="" width="40" height="40"><span>Coaster Buddies</span></a>
-  <nav class="top"><a href="#hilfe">Hilfe</a><a href="datenschutz.html">Datenschutz</a><a href="en/">English</a></nav>
+  <details class="menu"><summary aria-label="Menü"><i></i><i></i><i></i></summary>
+    <nav aria-label="Menü"><a href="#start">Spiel</a><a href="#so-gehts">So wird gespielt</a><a href="#level">Level</a><a href="#eltern">Für Eltern</a><a href="#hilfe">Häufige Fragen</a><a href="datenschutz.html">Datenschutz</a><hr><a href="en/" lang="en">English</a></nav></details>
+  <a class="app" href="#start"><img src="../coaster-buddies/icon.png" alt="" width="40" height="40"><span>Coaster Buddies</span></a>
+  <a class="store mini" href="https://apps.apple.com/de/app/coaster-buddies-jump-slide/id6847846892" aria-label="Im App Store laden"><small>Laden im</small> <b>App Store</b></a>
 </header>
+<script>
+// The menu closes after a choice, on a tap outside it and with Escape.
+const menu = document.querySelector(".menu");
+menu.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => menu.open = false));
+addEventListener("click", e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+addEventListener("keydown", e => { if (e.key === "Escape") menu.open = false; });
+</script>
 <div class="hero">
   <picture>
     <source media="(max-width: 700px)" srcset="media/hero-tall-de.jpg">
@@ -30,9 +39,10 @@
   <p class="lead">Ein Bewegungsspiel für Kinder von 4 bis 12. Gesteuert wird nicht mit dem Finger, sondern mit dem ganzen Körper: Du springst, duckst dich, reißt die Arme hoch – und dein Buddy macht alles genauso.</p>
   <a class="store big" href="https://apps.apple.com/de/app/coaster-buddies-jump-slide/id6847846892" aria-label="Im App Store laden"><small>Laden im</small><b>App Store</b></a>
   <ul class="chips"><li>Ab 4 Jahren</li><li>Ohne Werbung</li><li>Ohne Käufe</li><li>Ohne Internet</li><li>Deutsch & English</li></ul>
+  <a class="press" href="https://fragfitty.de/artikel/kinder-bewegung-apps-zuhause" target="_blank" rel="noopener"><i aria-hidden="true">★</i><span>Empfohlen auf <b>fragfitty.de</b></span><i aria-hidden="true">→</i></a>
 </section>
 <p class="band reveal" aria-hidden="true"><span class="st" style="--i:0">Springen</span><span class="st" style="--i:1">Ducken</span><span class="st" style="--i:2">Arme hoch</span><span class="st" style="--i:3">Rutschen</span></p>
-<section class="setup drop pad reveal">
+<section class="setup drop pad reveal" id="so-gehts">
   <div>
     <h2>So wird gespielt</h2>
     <ol class="steps"><li class="st" style="--i:0">Gerät hochkant hinstellen, zum Beispiel auf den Boden oder an etwas angelehnt</li><li class="st" style="--i:1">Etwa 1,5 Meter zurückgehen, bis du gut im Bild bist</li><li class="st" style="--i:2">Los geht's!</li></ol>
@@ -49,7 +59,7 @@
     <div class="call drop st r c3" style="--i:3"><strong>Ducken</strong> unter dem roten Tor durch<svg class="line" viewBox="0 0 120 40" aria-hidden="true"><path d="M2 20 C40 2 80 38 118 20" pathLength="1"/></svg></div>
   </div>
 </section>
-<section class="levels drop pad reveal">
+<section class="levels drop pad reveal" id="level">
   <h2>Level für Level</h2>
   <ol class="path"><li class="st" style="--i:0"><span>1</span><p>Über Lücken springen und Sterne fangen</p></li><li class="st" style="--i:1"><span>2</span><p>Ducken und zur Seite springen</p></li><li class="st" style="--i:2"><span>3</span><p>Mit Luftballons über große Lücken fliegen</p></li><li class="st" style="--i:3"><span>★</span><p>Profi-Station: alles gemischt, immer schneller</p></li></ol>
   <p class="note">Neue Bewegungen werden beim ersten Mal langsam geübt: Die Fahrt wartet, bis sie geschafft sind. Lesen muss man zum Spielen nicht.</p>
@@ -64,7 +74,7 @@
 <img src="media/shot-5-de.jpg" alt="" loading="lazy" width="600" height="1304">
   </div>
 </section>
-<section class="parents reveal">
+<section class="parents reveal" id="eltern">
   <h2>Für Eltern</h2>
   <div class="bento"><div class="tile drop st t0" style="--i:0"><h3>Bewegung statt Wischen</h3><p>Springen, Ducken und Arme hoch bringen den Kreislauf in Schwung und trainieren Reaktion, Gleichgewicht und Körpergefühl.</p></div><div class="tile drop st t1" style="--i:1"><h3>Nichts verlässt das Gerät</h3><p>Das Kamerabild wird nur auf dem iPhone oder iPad ausgewertet. Kein Bild wird gespeichert oder verschickt, die App geht nie ins Internet.</p></div><div class="tile drop st t2" style="--i:2"><h3>Ohne Werbung</h3><p>Keine Werbung, keine Käufe in der App, kein Konto, kein Tracking.</p></div><div class="tile drop st t3" style="--i:3"><h3>Eine Seite für Erwachsene</h3><p>Zahnrad auf der Startseite zwei Sekunden halten: Ton, Musik, Tempo in vier Stufen und Bewegungen noch einmal üben.</p></div></div>
 </section>
@@ -90,7 +100,6 @@
 <nav><a href="#hilfe">Hilfe</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="en/">English</a> · <a href="https://apps.apple.com/de/app/coaster-buddies-jump-slide/id6847846892">App Store</a></nav>
 <p>© 2026 Franziska Aschenbrenner · <a href="mailto:apps.aschenbrenner@gmail.com">apps.aschenbrenner@gmail.com</a></p>
 </footer>
-<div class="dock"><a class="store" href="https://apps.apple.com/de/app/coaster-buddies-jump-slide/id6847846892" aria-label="Im App Store laden"><small>Laden im</small><b>App Store</b></a></div>
 <script>
 // Sections glide in once (their parts one after another), the video loads and plays only while it is seen, and on phones the App Store button
 // stays at the bottom once the one at the top has scrolled away. Nothing moves for "reduce motion".
@@ -106,8 +115,6 @@ document.querySelectorAll("video").forEach(video => {
 // While scrolling, the two layers of snow drift a little against it (the near one more) and the banner lags behind.
 if (!calm) { let ticking = false; addEventListener("scroll", () => { if (ticking) return; ticking = true;
   requestAnimationFrame(() => { document.body.style.setProperty("--y", scrollY); ticking = false; }); }, { passive: true }); }
-const dock = document.querySelector(".dock");
-new IntersectionObserver(([e]) => dock.classList.toggle("on", !e.isIntersecting && e.boundingClientRect.top < 0)).observe(document.querySelector(".store.big"));
 </script>
 </body>
 </html>

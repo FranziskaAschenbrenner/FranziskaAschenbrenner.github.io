@@ -67,6 +67,36 @@ footer a { color: var(--muted); }
   -webkit-backdrop-filter: saturate(1.6) blur(16px); backdrop-filter: saturate(1.6) blur(16px); }
 .landing header .app { color: #fff; }
 .landing header .app img { border-radius: 10px; }
+.landing header { flex-wrap: nowrap; gap: 14px; padding: 10px 18px; }
+.landing header .app { margin-right: auto; font-size: 18px; }
+.landing [id] { scroll-margin-top: 84px; }
+html:has(.landing) { scroll-behavior: smooth; }
+/* The menu: three lines that turn into a cross, a drop of ice with the page's parts under it. */
+.menu { position: relative; }
+.menu summary { list-style: none; cursor: pointer; width: 44px; height: 44px; border-radius: 13px; display: grid; place-content: center; gap: 5px;
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .2); }
+.menu summary::-webkit-details-marker { display: none; }
+.menu summary:hover { background: rgba(255, 255, 255, .18); }
+.menu summary i { display: block; width: 20px; height: 2.5px; border-radius: 2px; background: #fff; transition: transform .25s ease, opacity .2s ease; }
+.menu[open] summary i:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.menu[open] summary i:nth-child(2) { opacity: 0; }
+.menu[open] summary i:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+.menu nav { position: absolute; top: calc(100% + 12px); left: 0; min-width: 250px; padding: 8px; border-radius: 20px; display: flex; flex-direction: column;
+  background: rgba(14, 42, 94, .94); border: 1px solid rgba(255, 255, 255, .18); box-shadow: 0 20px 44px rgba(2, 8, 32, .55);
+  -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); animation: menu-in .22s ease; }
+.menu nav a { color: #fff !important; text-decoration: none; font-weight: 700; padding: 11px 14px; border-radius: 13px; }
+.menu nav a:hover, .menu nav a[aria-current] { background: rgba(255, 255, 255, .13); }
+.menu nav hr { border: 0; border-top: 1px solid rgba(255, 255, 255, .16); margin: 6px 10px; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
+.store.mini { flex-direction: row; align-items: baseline; gap: 5px; padding: 8px 16px 9px; border-radius: 12px; white-space: nowrap; }
+.store.mini small { font-size: 12px; }
+.store.mini b { font-size: 17px; }
+/* The article that recommends the game, as a quiet line under the chips. */
+.press { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px; padding: 8px 16px; border-radius: 14px; font-size: 15px;
+  color: var(--light) !important; text-decoration: none; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .14); }
+.press b { color: #fff; }
+.press i { font-style: normal; color: var(--yellow); }
+.press:hover { background: rgba(255, 255, 255, .13); }
 nav.top a { color: #fff; text-decoration: none; font-weight: 700; margin-left: 16px; opacity: .9; }
 nav.top a:hover { opacity: 1; text-decoration: underline; }
 .hero { position: relative; overflow: hidden; }
@@ -186,7 +216,6 @@ nav.top a:hover { opacity: 1; text-decoration: underline; }
 .landing footer { padding-top: 12px; color: var(--soft); }
 .landing footer a { color: var(--soft); }
 .landing footer .store { margin-bottom: 14px; }
-.dock { display: none; }
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }
 /* Parts of a section come one after another (--i), the callouts from their own side. */
@@ -197,7 +226,9 @@ nav.top a:hover { opacity: 1; text-decoration: underline; }
 .reveal.in .st { opacity: 1; transform: none; }
 @media (max-width: 760px) {
   nav.top a { margin-left: 10px; font-size: 15px; }
-  .landing header .app span { display: none; }
+  .landing header .app span { font-size: 16px; }
+  .landing header { gap: 10px; padding: 9px 12px; }
+  .press { font-size: 14px; text-align: left; }
   .hero img { height: auto; }
   .landing section { margin: 48px auto; }
   .intro { margin-top: -6px !important; padding: 0 18px 28px; }
@@ -221,18 +252,15 @@ nav.top a:hover { opacity: 1; text-decoration: underline; }
   .landing main.policy { padding: 26px 20px; }
   .policy h2 { font-size: 21px !important; }
   .toc a { font-size: 14px; }
-  .dock { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 4; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(11, 29, 69, .7); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); text-align: center;
-    border-top: 1px solid rgba(255, 255, 255, .15); transform: translateY(110%); transition: transform .3s ease; }
-  .dock.on { transform: none; }
-  .dock .store { flex-direction: row; align-items: baseline; gap: 6px; padding: 10px 24px; }
-  .landing footer { padding-bottom: 80px; }
 }
+@media (max-width: 430px) { .store.mini small { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .glow, .snow { animation: none; } .snow { transform: none; }
   .reveal, .st { opacity: 1; transform: none; transition: none; }
   .faq details[open] > div { animation: none; }
   .hero img { transform: none; }
+  .menu nav { animation: none; } .menu summary i { transition: none; }
+  html:has(.landing) { scroll-behavior: auto; }
   .call .line path { stroke-dashoffset: 0; transition: none; }
 }
 /* The page is a night sky already: the light/dark rules of the other pages must not change it. */

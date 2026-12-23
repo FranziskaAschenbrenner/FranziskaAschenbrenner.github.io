@@ -10,9 +10,18 @@
 <body class="landing legal-page">
 <div class="sky" aria-hidden="true"><i class="glow"></i><i class="stars"></i><i class="snow far"></i><i class="snow near"></i></div>
 <header>
+  <details class="menu"><summary aria-label="Menu"><i></i><i></i><i></i></summary>
+    <nav aria-label="Menu"><a href="./#start">Game</a><a href="./#how-to-play">How to play</a><a href="./#levels">Levels</a><a href="./#parents">For parents</a><a href="./#help">FAQ</a><a href="privacy.html" aria-current="page">Privacy</a><hr><a href="../datenschutz.html" lang="de">Deutsch</a></nav></details>
   <a class="app" href="./"><img src="../../coaster-buddies/icon.png" alt="" width="40" height="40"><span>Coaster Buddies</span></a>
-  <nav class="top"><a href="./#help">Help</a><a href="./">Game</a><a href="../datenschutz.html">Deutsch</a></nav>
+  <a class="store mini" href="https://apps.apple.com/app/coaster-buddies-jump-slide/id6847846892" aria-label="Get it on the App Store"><small>Download on the</small> <b>App Store</b></a>
 </header>
+<script>
+// The menu closes after a choice, on a tap outside it and with Escape.
+const menu = document.querySelector(".menu");
+menu.querySelectorAll("nav a").forEach(a => a.addEventListener("click", () => menu.open = false));
+addEventListener("click", e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+addEventListener("keydown", e => { if (e.key === "Escape") menu.open = false; });
+</script>
 <section class="intro drop legal">
   <img class="icon" src="../../coaster-buddies/icon.png" alt="" width="112" height="112">
   <h1>Privacy</h1>
