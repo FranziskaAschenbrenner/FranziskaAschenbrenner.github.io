@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://franziskaaschenbrenner.github.io/sitemap.xml
